@@ -38,15 +38,14 @@ export function ExperienceSkills() {
         " Participated in many Quizes, Science Models( representing Model at IIT,Delhi).",
       ],
     },
-    // {
-    //     companyName: "Company B",
-    //     position: "Junior Developer",
-    //     startDate: "2021-01-01",
-    //     companyLogo:"https://picsum.photos/200/300",
-    //     endDate: "2022-01-01",
-    //     jobDescription: "Assisted in building backend APIs.You can use this component by passing an array of work experience data that matches the WorkExperience interface. Example usage:",
-    // },
-    // Add more experiences as needed
+    {
+        companyName: "BlackRock",
+        position: "Software Engineer",
+        startDate: "2026-01-19",
+        companyLogo:"/Blackrock-Logo.webp",
+        endDate: "",
+        jobDescription: "⚡Building fast, intuitive web interfaces using React, TypeScript, and JavaScript, focusing on clean design, smooth interactions, and great user experience.\nDeveloping scalable backend systems and APIs using C# and .NET, creating reliable, secure, and high-performance services for real-world applications.\n\nDesigning automated workflows and system integrations to streamline processes, improve efficiency, and ensure seamless data flow across platforms.",
+    },
   ];
 
   const skills = [

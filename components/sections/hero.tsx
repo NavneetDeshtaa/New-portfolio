@@ -13,12 +13,12 @@ export function Hero() {
   const data = {
     personalInfo: {
       name: "Navneet Deshta",
-      position: "Full Stack Developer",
+      position: "Software Engineer",
       address: "Himachal Pradesh, India",
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
-      profileImage: "/hero2.jpg",
-      moreInfo: `🔹I am passionate about coding.\n\n🔹I specialize in building web applications with React and Next.js.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹An ECE student with experience in software development and leading projects, focused on working efficiently.`,
+      profileImage: "/profile.jpg",
+      moreInfo: `🔹I am passionate about coding.\n\n🔹I specialize in developing scalable web applications using React, TypeScript, and modern frontend frameworks, with a strong focus on performance and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
     },
   };
 
@@ -41,8 +41,8 @@ export function Hero() {
             <h6 className="text-center !leading-7 md:!leading-10 font-semibold text-2 lg:text-3xl max-w-xl text-blue-100">
               Based in {personalInfo.address},
               <br />
-              Proficient in <Highlight delay={1.8}>React</Highlight> and{" "}
-              <Highlight delay={1.8}>Next.js</Highlight>
+              Proficient in <Highlight delay={1.8}>Full Stack</Highlight> &{" "}
+              <Highlight delay={1.8}>Architecture</Highlight>
             </h6>
           </MotionUp>
 
@@ -89,7 +89,7 @@ export function Hero() {
                 ))}
                 <TextAppearAnimation
                   className="text-white italic font-semibold text-xl mt-5 uppercase animate-pulse"
-                  text="Strongly believe in Karma"
+                  text="Consistency. Growth. Impact."
                 />
               </div>
 
