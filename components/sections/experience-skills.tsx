@@ -12,7 +12,7 @@ function sortByStartDate(arr: any[]): any[] {
 }
 
 export function ExperienceSkills() {
-  // Static data
+
   const experiences = [
     {
       companyName: "NIT HAMIRPUR",
