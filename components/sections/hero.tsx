@@ -14,7 +14,7 @@ export function Hero() {
     personalInfo: {
       name: "Navneet Deshta",
       position: "Software Engineer",
-      address: "Himachal Pradesh, India",
+      address: "From India - Building for the world",
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
       profileImage: "/profile.jpg",
@@ -38,10 +38,13 @@ export function Hero() {
 
           <MotionUp delay={0.3} className="my-4">
             <h6 className="text-center !leading-7 md:!leading-10 font-semibold text-2 lg:text-3xl max-w-xl text-blue-100">
-              Based in {personalInfo.address},
-              <br />
-              Proficient in <Highlight delay={1.8}>Full Stack</Highlight> &{" "}
-              <Highlight delay={1.8}>Architecture</Highlight>
+              {personalInfo.address}
+
+              <div className="mt-1">
+                <Highlight delay={1.8}>Full Stack</Highlight> ·{" "}
+                <Highlight delay={1.8}>System Design</Highlight> ·{" "}
+                <Highlight delay={1.8}>Svc</Highlight>
+              </div>
             </h6>
           </MotionUp>
 
