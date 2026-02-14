@@ -1,4 +1,4 @@
-import { FaLocationArrow, FaGithub  } from "react-icons/fa6";
+import { FaLocationArrow, FaGithub } from "react-icons/fa6";
 import {
   MagicButton,
   MotionUp,
@@ -26,7 +26,6 @@ export function Hero() {
 
   return (
     <DotBackground className="pt-20" spotlight>
-
       <Container className="flex justify-center relative z-10 w-full">
         <div className="flex flex-col items-center justify-center w-full">
           <MotionUp delay={0}>
@@ -57,7 +56,7 @@ export function Hero() {
 
             <MagicButton
               title="Github"
-              icon={<FaGithub  />}
+              icon={<FaGithub />}
               position="right"
               className="w-[150px] text-lg"
               externalLink={personalInfo.github}
@@ -99,14 +98,13 @@ export function Hero() {
                   width={400}
                   height={400}
                   alt={personalInfo.name}
-                  className="rounded-lg aspect-square overflow-hidden max-w-full"
+                  className="rounded-full object-cover aspect-square overflow-hidden max-w-full"
                 />
               </div>
             </div>
           </div>
         </MotionUp>
       </Container>
-
     </DotBackground>
   );
 }
