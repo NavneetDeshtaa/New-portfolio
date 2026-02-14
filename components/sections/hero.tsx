@@ -18,7 +18,7 @@ export function Hero() {
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
       profileImage: "/profile.jpg",
-      moreInfo: `🔹I am passionate about coding.\n\n🔹I specialize in developing scalable web applications using React, TypeScript, and modern frontend frameworks, with a strong focus on performance and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
+      moreInfo: `🔹I am passionate about coding.\n\n🔹I build scalable end-to-end web solutions using React, TypeScript, modern frontend frameworks, and backend technologies, with a strong focus on performance, reliability, and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
     },
   };
 
