@@ -92,11 +92,11 @@ export function Hero() {
                 />
               </div>
 
-              <div className="flex justify-center order-1 lg:order-2 w-full max-h-[300px] lg:w-[30%]">
+              <div className="flex justify-center order-1 mt-10 lg:order-2 w-full max-h-[300px] lg:w-[30%]">
                 <Image
                   src={personalInfo.profileImage}
-                  width={400}
-                  height={400}
+                  width={300}
+                  height={300}
                   alt={personalInfo.name}
                   className="rounded-full object-cover aspect-square overflow-hidden max-w-full"
                 />
