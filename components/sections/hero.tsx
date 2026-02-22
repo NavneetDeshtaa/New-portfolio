@@ -43,7 +43,7 @@ export function Hero() {
               <div className="mt-1">
                 <Highlight delay={1.8}>Full Stack</Highlight> ·{" "}
                 <Highlight delay={1.8}>System Design</Highlight> ·{" "}
-                <Highlight delay={1.8}>Svc</Highlight>
+                <Highlight delay={1.8}>CRM</Highlight>
               </div>
             </h6>
           </MotionUp>
