@@ -17,7 +17,7 @@ export function Hero() {
       address: "From India - Building for the world",
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
-      profileImage: "/profile.jpg",
+      profileImage: "/PP_Black.jpg",
       moreInfo: `🔹I am passionate about coding.\n\n🔹I build scalable end-to-end web solutions using React, TypeScript, modern frontend frameworks, and backend technologies, with a strong focus on performance, reliability, and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
     },
   };
@@ -68,46 +68,90 @@ export function Hero() {
         </div>
       </Container>
 
-      <Container className="mt-20 lg:mt-16 z-20 relative">
-        <MotionUp delay={0.9}>
-          <div
-            className="p-0 py-10 md:p-14 rounded-lg"
-            style={{
-              background: `linear-gradient(90deg, rgba(0,0,0,0.90) 20%, rgba(0,1,2,0.50) 100%), url('${personalInfo.setupImage}')`,
-              backgroundSize: "cover",
-              backgroundRepeat: "no-repeat",
-            }}
-          >
-            <div className="flex gap-8 flex-wrap lg:flex-nowrap lg:gap-16 overflow-hidden">
-              <div className="order-2 lg:order-1 w-full lg:w-[70%]">
-                <Heading
-                  text="Introduction"
-                  className="uppercase mb-5 text-left text-purple"
-                />
-                {personalInfo.moreInfo.split("\n\n").map((paragraph, index) => (
-                  <p className="leading-relaxed mb-2 last:mb-0" key={index}>
-                    {paragraph}
-                  </p>
-                ))}
-                <TextAppearAnimation
-                  className="text-white italic font-semibold text-xl mt-5 uppercase animate-pulse"
-                  text="Consistency. Growth. Impact."
-                />
-              </div>
-
-              <div className="flex justify-center order-1 mt-10 lg:order-2 w-full max-h-[300px] lg:w-[30%]">
-                <Image
-                  src={personalInfo.profileImage}
-                  width={300}
-                  height={300}
-                  alt={personalInfo.name}
-                  className="rounded-full object-cover aspect-square overflow-hidden max-w-full"
-                />
-              </div>
+<Container className="mt-20 lg:mt-20 z-20 relative max-w-6xl">
+  <MotionUp delay={0.9}>
+    <div
+      className="
+        relative overflow-hidden
+        rounded-3xl
+        border border-white/10
+        bg-white/[0.01]
+        backdrop-blur-xl
+        p-5 md:p-8 lg:p-10
+        shadow-[0_0_40px_rgba(59,130,246,0.04)]
+      "
+    >
+      {/* Gradient Glow — dimmed */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 pointer-events-none" />
+      <div className="relative flex flex-col-reverse lg:flex-row items-center gap-10">
+        {/* LEFT CONTENT */}
+        <div className="w-full lg:w-[65%]">
+          <Heading
+            text="Introduction"
+            className="uppercase mb-6 text-left text-purple text-3xl font-extrabold tracking-wide"
+          />
+          <div className="space-y-4 text-neutral-300 text-[16px] leading-7">
+            {personalInfo.moreInfo
+              .split("\n\n")
+              .map((paragraph, index) => (
+                <div key={index} className="flex items-start gap-3">
+                  <span className="text-blue-400 mt-1.5 text-sm">
+                    ◆
+                  </span>
+                  <p>{paragraph.replace("🔹", "")}</p>
+                </div>
+              ))}
+          </div>
+          <TextAppearAnimation
+            className="
+              text-white italic font-bold
+              text-xl mt-8 uppercase
+              tracking-widest
+            "
+            text="Consistency. Growth. Impact."
+          />
+        </div>
+        {/* RIGHT IMAGE */}
+        <div className="w-full lg:w-[35%] flex justify-center">
+          <div className="relative group">
+            {/* Glow background — dimmed */}
+            <div className="absolute -inset-2 bg-gradient-to-br from-blue-500/10 to-purple-500/10 blur-2xl opacity-30 rounded-full" />
+            {/* Image container — circular */}
+            <div
+              className="
+                relative
+                rounded-full
+                overflow-hidden
+                border-2 border-white/20
+                bg-white/5
+                shadow-xl
+                w-[260px] h-[260px]
+                lg:w-[300px] lg:h-[300px]
+              "
+            >
+              <Image
+                src={personalInfo.profileImage}
+                width={300}
+                height={300}
+                alt={personalInfo.name}
+                className="
+                  w-full
+                  h-full
+                  object-cover
+                  object-top
+                  scale-110
+                  transition-transform
+                  duration-500
+                  group-hover:scale-125
+                "
+              />
             </div>
           </div>
-        </MotionUp>
-      </Container>
+        </div>
+      </div>
+    </div>
+  </MotionUp>
+</Container>
     </DotBackground>
   );
 }
