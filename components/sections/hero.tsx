@@ -17,7 +17,7 @@ export function Hero() {
       address: "From India - Building for the world",
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
-      profileImage: "/PP_Black.jpg",
+      profileImage: "ProfilePicNew.jpeg",
       moreInfo: `🔹I am passionate about coding.\n\n🔹I build scalable end-to-end web solutions using React, TypeScript, modern frontend frameworks, and backend technologies, with a strong focus on performance, reliability, and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
     },
   };
