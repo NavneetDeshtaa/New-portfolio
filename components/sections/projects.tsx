@@ -20,6 +20,48 @@ import { Project } from "../../lib/types";
 
 const projects: Project[] = [
     {
+        title: "Distributed Payment Infrastructure",
+        period: "September 2026",
+        description:
+            "Polyglot distributed payment engine with Spring Cloud Edge Gateway, Kafka, FastAPI ML fraud scoring, atomic transactional outbox, double-entry ledger, and adaptive lag-based backpressure.",
+        highlights: [
+            "Developed a payment platform (Spring Gateway, Kafka, FastAPI) with an atomic transactional outbox (200ms/100-batch) and Redis caching, achieving 23.2 ms P50 / 45 ms P99 ingestion latency.",
+            "Built a double-entry ledger (SUM(DEBIT)=SUM(CREDIT)) using optimistic locking and PostgreSQL advisory locks, achieving 334+ TPS burst throughput with 100% success and $0.00 imbalance.",
+            "Implemented adaptive backpressure driven by Kafka consumer lag with retries/DLQ, and reconciliation audits, monitored via Prometheus & Grafana.",
+        ],
+        techStack: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "FastAPI", "React", "Docker", "Prometheus", "Grafana"],
+        images: ["/payment01.png", "/payment02.png"],
+        gitUrl: "https://github.com/NavneetDeshtaa/Distributed-Payment-System-",
+    },
+    {
+        title: "MatchStick - High-Performance Order Matching Engine",
+        period: "November 2026",
+        description:
+            "Low-latency Java 17 exchange engine built on a single-writer LMAX Disruptor + Agrona MPSC pipeline, Fastutil price-time order book, zero-allocation FIX 4.2 gateway, and binary WAL.",
+        highlights: [
+            "Built a deterministic exchange engine on a single-writer LMAX Disruptor and Agrona MPSC pipeline, sustaining 3.15M+ ops/sec at 0.8 µs p50 / 2.2 µs p99 latency.",
+            "Designed a price-time priority order book using Fastutil primitive maps and an intrusive doubly-linked list for O(log P) price lookup, O(1) FIFO matching, and O(1) cancels (4.15M+ cancels/sec; 513K+ ops/sec under live mixed traffic).",
+            "Developed a zero-allocation hot path (TradePool and single-pass FIX 4.2 parser at 5.8M parses/sec, 0 B heap allocation), async SPSC binary WAL + atomic snapshots (1.08M+ events/sec crash recovery).",
+        ],
+        techStack: ["Java", "LMAX Disruptor", "Agrona", "Fastutil", "FIX 4.2", "WebSockets"],
+        images: ["/matchstick01.png", "/matchstick02.png"],
+        gitUrl: "https://github.com/NavneetDeshtaa/MATCHSTICK-Low-Latency-Order-Matching-Engine",
+    },
+    {
+        title: "PACTUM - Contract Lifecycle Intelligence",
+        period: "July 2026",
+        description:
+            "AI-powered contract lifecycle intelligence platform featuring hybrid PGvector + PostgreSQL RAG, a 4-stage LangGraph risk pipeline, MCP tool exposure, and Celery + Redis renewal automation.",
+        highlights: [
+            "Built a hybrid RAG pipeline with query routing across PGvector semantic search + PostgreSQL filtering, generating LLM responses with source citations.",
+            "Implemented a 4-stage LangGraph pipeline for clause extraction, policy comparison and risk scoring, exposing 3 tools via MCP.",
+            "Automated renewal tracking with Celery + Redis across 4 independent backend processes, using content-hash caching to cut redundant LLM calls.",
+        ],
+        techStack: ["FastAPI", "LangGraph", "PostgreSQL", "SQLAlchemy", "Alembic", "Celery", "Redis", "React/TypeScript", "Docker"],
+        images: ["/pactum01.png", "/pactum02.png"],
+        gitUrl: "https://github.com/NavneetDeshtaa/PACTUM---Contract-Lifecycle-Intelligence",
+    },
+    {
         title: "DevDock- IDE",
         description: "Developed a fully functional web-based IDE with support for real-time code editing, project creation, deletion, and code download functionality, allowing users to code in up to 7 programming languages.Implemented secure authentication using OTP-based email verification (Nodemailer, OTP-Generator), ensuring account security and preventing unauthorized access",
         techStack: [ "Node-Mailer","OTP-Generator","Monaco-Editor","React", "Tailwind CSS", "File-Saver", "Morgan"],
@@ -56,7 +98,6 @@ const projects: Project[] = [
         description: "Unlocking Educational Potential: Say goodbye to the struggle of finding the perfect mentor. Our platform seamlessly connects passionate mentors with eager students, transcending geographical boundaries and making quality education accessible to all.",
         techStack: [ "React","Node.js", "Express", "MongoDB"],
         images: ["/tution01.png", "/tution02.png"],
-        liveUrl: "https://github.com/NavneetDeshtaa/TutionMaster",
         gitUrl: "https://github.com/NavneetDeshtaa/TutionMaster",
     },
     {
@@ -92,7 +133,7 @@ export function Projects() {
         <SmallGridBackground className="py-10" id="projects">
             <Container>
                 <MotionUp delay={0.1}>
-                    <Heading className="text-4xl" text="A Small Selection of Recent Projects" />
+                    <Heading className="text-4xl" text="Featured Engineering Projects" />
 
                     {/* Project Grid */}
                     <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -126,6 +167,11 @@ export function Projects() {
                                 <h5 className="text-xl font-semibold text-blue-100">
                                     {modalData?.title}
                                 </h5>
+                                {modalData?.period && (
+                                    <span className="text-xs font-medium text-purple bg-purple/10 border border-purple/30 rounded-full px-3 py-1">
+                                        {modalData.period}
+                                    </span>
+                                )}
                                 <div className="flex gap-4 items-center">
                                     {modalData?.liveUrl && (
                                         <Link
@@ -154,9 +200,17 @@ export function Projects() {
 
                             {/* Project Description */}
                             <div className="border border-gray-700 border-opacity-75 p-4 rounded-lg mb-5">
-                                <p className="leading-relaxed text-sm text-blue-100">
-                                    {modalData?.description}
-                                </p>
+                                {modalData?.highlights && modalData.highlights.length > 0 ? (
+                                    <ul className="space-y-2.5 text-sm text-blue-100 leading-relaxed list-disc pl-5">
+                                        {modalData.highlights.map((item, idx) => (
+                                            <li key={idx}>{item}</li>
+                                        ))}
+                                    </ul>
+                                ) : (
+                                    <p className="leading-relaxed text-sm text-blue-100">
+                                        {modalData?.description}
+                                    </p>
+                                )}
                             </div>
 
                             {/* Tech Stack */}

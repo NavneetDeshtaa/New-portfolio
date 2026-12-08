@@ -48,7 +48,6 @@ export function FloatingNav({ className }: { className?: string }) {
             const direction = current! - scrollYProgress.getPrevious()!;
 
             if (scrollYProgress.get() < 0) {
-                console.log(scrollYProgress.get());
                 setVisible(false);
             } else {
                 if (direction < 0) {

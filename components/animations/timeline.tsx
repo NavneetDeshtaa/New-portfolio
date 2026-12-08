@@ -78,9 +78,17 @@ export function Timeline({ data }: { data: WorkExperience[] }) {
                 </div>
 
                 {/* Log job description */}
-                <p className="text-neutral-300 mb-2 break-words">
-                  {item.jobDescription}
-                </p>
+                {Array.isArray(item.jobDescription) ? (
+                  <div className="text-neutral-300 mb-2 space-y-1.5 break-words">
+                    {item.jobDescription.map((line, lineIdx) => (
+                      <p key={lineIdx}>{line.trim()}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-neutral-300 mb-2 break-words whitespace-pre-line">
+                    {item.jobDescription}
+                  </p>
+                )}
               </div>
             </div>
           );

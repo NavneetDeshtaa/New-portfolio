@@ -4,6 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import Marquee from "react-fast-marquee";
 import { Heading } from "../";
+import { FaJava, FaPython, FaDocker, FaTheaterMasks } from "react-icons/fa";
+import {
+  SiSpringboot,
+  SiApachekafka,
+  SiPostgresql,
+  SiRedis,
+  SiFastapi,
+  SiDotnet,
+  SiPrometheus,
+  SiGrafana,
+} from "react-icons/si";
 
 function sortByStartDate(arr: any[]): any[] {
   return arr.toSorted(
@@ -21,9 +32,9 @@ export function ExperienceSkills() {
       endDate: "2026-06-01",
       companyLogo: "/NIT-Hamirpur-Logo.webp",
       jobDescription: [
-        "⚡Pursuing a comprehensive education in Electronics and Communication Engineering.",
-        " Apart from this, I have done Full Stack Development and still exploring more.",
-        " Regularly participate in recreational sports activities, including volleyball and badminton.",
+        "⚡Completed B.Tech in Electronics and Communication Engineering (2022–2026).",
+        "Built strong foundations in computer systems, data structures, algorithms, and Full Stack Development.",
+        "Regularly participated in recreational sports activities, including volleyball and badminton.",
       ],
     },
     {
@@ -44,14 +55,88 @@ export function ExperienceSkills() {
         startDate: "2026-01-19",
         companyLogo:"/Blackrock-Logo.webp",
         endDate: "",
-        jobDescription: "⚡Building fast, intuitive web interfaces using React, TypeScript, and JavaScript, focusing on clean design, smooth interactions, and great user experience.\nDeveloping scalable backend systems and APIs using C# and .NET, creating reliable, secure, and high-performance services for real-world applications.\n\nDesign automated workflows and system integrations to streamline processes, improve efficiency, and ensure seamless data flow across platforms.",
+        jobDescription: [
+          "⚡Engineering scalable backend plugins and automated workflows in C# and .NET with concurrency controls, service principal optimization, and throttling for high-volume production pipelines.",
+          "Developing responsive React, TypeScript, and JavaScript UI components and form logic across enterprise CRM platforms to streamline large-scale operational workflows.",
+          "Building an internal end-to-end test automation framework with Playwright, enabling reliable cross-browser and parallel test execution across critical releases.",
+        ],
     },
   ];
 
-  const skills = [
+  const skills: {
+    name: string;
+    image?: string;
+    icon?: React.ReactNode;
+    url: string;
+  }[] = [
+    {
+      name: "Java",
+      icon: <FaJava className="h-10 w-10 text-orange-400" />,
+      url: "https://www.java.com",
+    },
+    {
+      name: "Spring Boot",
+      icon: <SiSpringboot className="h-10 w-10 text-green-500" />,
+      url: "https://spring.io/projects/spring-boot",
+    },
+    {
+      name: "Kafka",
+      icon: <SiApachekafka className="h-10 w-10 text-white" />,
+      url: "https://kafka.apache.org",
+    },
+    {
+      name: "PostgreSQL",
+      icon: <SiPostgresql className="h-10 w-10 text-sky-400" />,
+      url: "https://www.postgresql.org",
+    },
+    {
+      name: "Redis",
+      icon: <SiRedis className="h-10 w-10 text-red-500" />,
+      url: "https://redis.io",
+    },
+    {
+      name: "Python",
+      icon: <FaPython className="h-10 w-10 text-yellow-400" />,
+      url: "https://www.python.org",
+    },
+    {
+      name: "FastAPI",
+      icon: <SiFastapi className="h-10 w-10 text-emerald-400" />,
+      url: "https://fastapi.tiangolo.com",
+    },
+    {
+      name: "C# / .NET",
+      icon: <SiDotnet className="h-10 w-10 text-purple" />,
+      url: "https://dotnet.microsoft.com",
+    },
+    {
+      name: "Playwright",
+      icon: <FaTheaterMasks className="h-10 w-10 text-emerald-400" />,
+      url: "https://playwright.dev",
+    },
+    {
+      name: "Docker",
+      icon: <FaDocker className="h-10 w-10 text-blue-400" />,
+      url: "https://www.docker.com",
+    },
+    {
+      name: "Prometheus",
+      icon: <SiPrometheus className="h-10 w-10 text-orange-500" />,
+      url: "https://prometheus.io",
+    },
+    {
+      name: "Grafana",
+      icon: <SiGrafana className="h-10 w-10 text-amber-400" />,
+      url: "https://grafana.com",
+    },
     { name: "React", image: "/ReactLogo.webp", url: "https://reactjs.org" },
     { name: "Node.js", image: "/nodejs-icon.webp", url: "https://nodejs.org" },
     { name: "Next.js", image: "/nextjs-icon.webp", url: "https://nextjs.org" },
+    {
+      name: "TypeScript",
+      image: "/tslogo.webp",
+      url: "https://www.typescriptlang.org",
+    },
     {
       name: "JavaScript",
       image: "/js logo.webp",
@@ -62,22 +147,17 @@ export function ExperienceSkills() {
       image: "/tailwindlogo.webp",
       url: "https://tailwindcss.com",
     },
+    { name: "MongoDB", image: "/mongo logo.webp", url: "https://mongodb.com" },
     { name: "GitHub", image: "/git logo.webp", url: "https://github.com" },
     {
       name: "CSS",
       image: "/csslogo.webp",
       url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
     },
-    { name: "MongoDB", image: "/mongo logo.webp", url: "https://mongodb.com" },
     {
       name: "VS Code",
       image: "/vscode logo.webp",
       url: "https://code.visualstudio.com",
-    },
-    {
-      name: "TypeScript",
-      image: "/tslogo.webp",
-      url: "https://www.typescriptlang.org",
     },
   ];
 
@@ -101,7 +181,7 @@ export function ExperienceSkills() {
       <Container>
         
         <MotionUp delay={0.1}>
-          <Heading className="text-5xl" text="Academic Background" />
+          <Heading className="text-5xl" text="Experience & Education" />
           <Timeline data={sortedExperiences} />
         </MotionUp>
 
@@ -119,13 +199,19 @@ export function ExperienceSkills() {
                 key={index}
               >
                 <div className="flex flex-col items-center w-full gap-2">
-                  <Image
-                    src={skill.image}
-                    alt={skill.name}
-                    width={80}
-                    height={80}
-                    className="h-16 w-16 rounded-full object-cover border border-white bg-white"
-                  />
+                  {skill.image ? (
+                    <Image
+                      src={skill.image}
+                      alt={skill.name}
+                      width={80}
+                      height={80}
+                      className="h-16 w-16 rounded-full object-cover border border-white bg-white"
+                    />
+                  ) : (
+                    <div className="h-16 w-16 rounded-full border border-white/20 bg-slate-950 flex items-center justify-center">
+                      {skill.icon}
+                    </div>
+                  )}
                   <h6 className="text-start text-lg font-bold text-blue-100">
                     {skill.url ? (
                       <Link

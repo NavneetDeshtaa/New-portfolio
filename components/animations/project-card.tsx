@@ -33,13 +33,20 @@ export function ProjectCard({ data, onClick }: Props) {
           alt={data.title}
           height={300}
           width={500}
-          className="rounded-lg h-[180px] max-w-full mb-5"
+          className="rounded-lg h-[180px] w-full object-cover mb-4"
         />
-        <h3 className="line-clamp-1 max-w-xs !pb-2 !m-0 font-bold  text-base text-blue-100">
-          {data.title}
-        </h3>
-        <div className="text-base !m-0 !p-0 font-normal">
-          <p className="text-slate-400 line-clamp-4 ">{data.description}</p>
+        <div className="flex items-center justify-between gap-2 pb-1.5">
+          <h3 className="line-clamp-1 !m-0 font-bold text-base text-blue-100">
+            {data.title}
+          </h3>
+          {data.period && (
+            <span className="shrink-0 text-[11px] font-medium text-purple bg-purple/10 border border-purple/30 rounded-full px-2 py-0.5">
+              {data.period}
+            </span>
+          )}
+        </div>
+        <div className="text-sm !m-0 !p-0 font-normal">
+          <p className="text-slate-400 line-clamp-4">{data.description}</p>
         </div>
       </div>
     </PinContainer>

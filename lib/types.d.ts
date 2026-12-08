@@ -7,9 +7,9 @@ export type SocialLink = {
 
 export type WorkExperience = {
     position: string;
-    jobDescription: string;
+    jobDescription: string | string[];
     companyName: string;
-    companyUrl: string;
+    companyUrl?: string;
     companyLogo: string;
     startDate: string;
     endDate: string;
@@ -17,16 +17,18 @@ export type WorkExperience = {
 
 export type Skill = {
     name: string;
-    image: string;
+    image?: string;
     url?: string;
 };
 
 export interface Project {
     title: string;
+    period?: string;
     description: string;
+    highlights?: string[];
     techStack: string[];
     images: string[];
-    liveUrl: string;
+    liveUrl?: string;
     gitUrl: string;
     priority?: number; 
 }

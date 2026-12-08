@@ -17,8 +17,8 @@ export function Hero() {
       address: "From India - Building for the world",
       github: "https://github.com/NavneetDeshtaa",
       setupImage: "/contact.webp",
-      profileImage: "ProfilePicNew.jpeg",
-      moreInfo: `🔹I am passionate about coding.\n\n🔹I build scalable end-to-end web solutions using React, TypeScript, modern frontend frameworks, and backend technologies, with a strong focus on performance, reliability, and user experience.\n\n🔹Strong problem-solving skills, with experience in data structures, algorithms, and LeetCode challenges.\n\n🔹Strong in problem-solving, data structures, and algorithms, with hands-on experience in system design, automation, and real-world engineering workflows.`,
+      profileImage: "/ProfilePicNew.jpeg",
+      moreInfo: `🔹Software Engineer focused on high-throughput distributed systems, low-latency Java architecture, and end-to-end full-stack engineering.\n\n🔹Experienced in building scalable web applications and microservices with Java (Spring Boot), C#/.NET, Python (FastAPI), React, and TypeScript.\n\n🔹Engineered production-grade systems including an LMAX Disruptor order matching engine, a double-entry Kafka payment platform, and a LangGraph/RAG contract intelligence suite.\n\n🔹Strong foundation in data structures, algorithms, system design, and automated engineering workflows.`,
     },
   };
 
@@ -138,11 +138,12 @@ export function Hero() {
                   w-full
                   h-full
                   object-cover
-                  object-top
-                  scale-110
+                  object-[54%_55%]
+                  origin-[54%_50%]
+                  scale-125
                   transition-transform
                   duration-500
-                  group-hover:scale-125
+                  group-hover:scale-[1.35]
                 "
               />
             </div>

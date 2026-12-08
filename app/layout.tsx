@@ -7,7 +7,9 @@ import { Suspense } from "react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: 'Portfolio-Navneet Deshta',
+  title: 'Portfolio - Navneet Deshta',
+  description:
+    'Software Engineer building distributed systems, low-latency Java engines, AI/RAG pipelines, and full-stack web applications.',
   icons: '/favicon.png',
 };
 
